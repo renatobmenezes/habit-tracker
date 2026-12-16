@@ -2,56 +2,176 @@
   @apply mx-auto w-full max-w-3xl px-4 py-8 pb-16;
 }
 
-/* ---------- Cabeçalho com anel de progresso ---------- */
+/* ---------- Cabeçalho ---------- */
 .cabecalho {
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
-  gap: 1.25rem;
-  margin-bottom: 1.75rem;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 190px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  padding: 2rem;
+  border: 1px solid rgba(37, 99, 235, 0.12);
+  border-radius: 24px;
+  background: linear-gradient(135deg, #ffffff 0%, #f7faff 58%, #edf4ff 100%);
+  box-shadow: 0 16px 40px rgba(30, 64, 175, 0.08);
 }
 
-.anel {
-  --pct: 0;
-  flex: none;
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: conic-gradient(var(--destaque) calc(var(--pct) * 1%), var(--borda) 0);
-  transition: background 0.3s ease;
+.cabecalho-decoracao {
+  position: absolute;
+  z-index: -1;
+  border-radius: 999px;
+  pointer-events: none;
 }
 
-.anel-miolo {
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  background: var(--fundo);
-  display: grid;
-  place-items: center;
-  font-size: 1.25rem;
+.cabecalho-decoracao-esquerda {
+  width: 180px;
+  height: 180px;
+  left: -105px;
+  bottom: -125px;
+  border: 24px solid rgba(37, 99, 235, 0.055);
+}
+
+.cabecalho-decoracao-direita {
+  width: 150px;
+  height: 150px;
+  right: -95px;
+  top: -95px;
+  background: rgba(37, 99, 235, 0.07);
+}
+
+.cabecalho-conteudo {
+  min-width: 0;
+}
+
+.cabecalho-data {
+  margin: 0 0 0.75rem;
+  color: #64748b;
+  font-size: 0.78rem;
   font-weight: 700;
-}
-
-.cabecalho h1 {
-  margin: 0.1rem 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 2.4rem;
-  line-height: 1.1;
-}
-
-.data {
-  margin: 0;
-  color: var(--suave);
-}
-
-.data::first-letter {
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.mensagem {
+.cabecalho-titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.cabecalho-titulo h1 {
   margin: 0;
-  color: var(--suave);
+  color: #0f172a;
+  font-size: clamp(2.25rem, 7vw, 3.15rem);
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.cabecalho-marca {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  place-items: center;
+  border-radius: 15px;
+  background: #2563eb;
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.24);
+  transform: rotate(-3deg);
+}
+
+.cabecalho-marca svg {
+  width: 27px;
+  height: 27px;
+  fill: none;
+  stroke: white;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cabecalho-mensagem {
+  margin: 0.85rem 0 0;
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.cabecalho-progresso {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: none;
+  padding: 0.9rem 1rem 0.9rem 0.9rem;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 8px 24px rgba(30, 64, 175, 0.06);
+  backdrop-filter: blur(8px);
+}
+
+.cabecalho-circulo {
+  display: grid;
+  width: 82px;
+  height: 82px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(#2563eb var(--progresso), #dbe6f6 0);
+  transition: background 0.5s ease;
+}
+
+.cabecalho-circulo-interno {
+  display: flex;
+  width: 66px;
+  height: 66px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: white;
+}
+
+.cabecalho-circulo-interno strong {
+  color: #1e293b;
+  font-size: 1.15rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cabecalho-circulo-interno span {
+  margin-top: 0.15rem;
+  color: #94a3b8;
+  font-size: 0.65rem;
+  line-height: 1;
+}
+
+.cabecalho-contagem {
+  display: grid;
+  min-width: 92px;
+}
+
+.cabecalho-contagem strong {
+  color: #2563eb;
+  font-size: 1.55rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cabecalho-contagem span {
+  margin-top: 0.28rem;
+  color: #64748b;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.cabecalho-barra {
+  width: 92px;
+  height: 4px;
+  margin-top: 0.65rem;
+  border-radius: 999px;
+  background: #e2e8f0;
 }
 
 /* ---------- Formulário ---------- */
@@ -239,19 +359,28 @@
 /* ---------- Celular ---------- */
 @media (max-width: 520px) {
   .cabecalho {
-    gap: 1rem;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-height: 0;
+    padding: 1.35rem;
   }
-  .anel {
-    width: 80px;
-    height: 80px;
+  .cabecalho-marca {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
   }
-  .anel-miolo {
-    width: 62px;
-    height: 62px;
-    font-size: 1.05rem;
+  .cabecalho-titulo h1 {
+    font-size: 2.35rem;
   }
-  .cabecalho h1 {
-    font-size: 2rem;
+  .cabecalho-progresso {
+    width: 100%;
+  }
+  .cabecalho-contagem {
+    flex: 1;
+  }
+  .cabecalho-barra {
+    width: 100%;
   }
   .form {
     grid-template-columns: 1fr;
