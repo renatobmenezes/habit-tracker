@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import type { Filtro, Habito, NovoHabito } from "./types";
 import Cabecalho from "./components/Cabecalho";
@@ -54,11 +55,13 @@ function App() {
         if (feitoNoPeriodo(h, hoje)) {
           // Desmarcar: tira as datas do período atual (hoje ou a semana)
           const inicio = h.frequencia === "diario" ? hoje : inicioDaSemana(hoje);
+
           return {
             ...h,
             concluidoEm: h.concluidoEm.filter((d) => d < inicio || d > hoje),
           };
         }
+
         // Marcar: registra a data de hoje
         return { ...h, concluidoEm: [...h.concluidoEm, hoje] };
       })
@@ -75,10 +78,14 @@ function App() {
 
       <HabitoForm onAdd={handleAdd} />
 
-      {habitos.length > 0 && <Filtros filtro={filtro} onChange={setFiltro} />}
+      {habitos.length > 0 && (
+        <Filtros filtro={filtro} onChange={setFiltro} />
+      )}
 
       {habitos.length === 0 && (
-        <p className="vazio">Nenhum hábito ainda. Adicione o primeiro acima.</p>
+        <p className="vazio">
+          Nenhum hábito ainda. Adicione o primeiro acima.
+        </p>
       )}
 
       {habitos.length > 0 && visiveis.length === 0 && (
